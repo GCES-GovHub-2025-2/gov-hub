@@ -1,4 +1,6 @@
-# Gov Hub BR - Transformando Dados em Valor para Gestão Pública
+# Gov Hub BR - Documentação
+
+> **📚 Este repositório contém a documentação pública do projeto Gov Hub BR**
 
 O Gov Hub BR é uma iniciativa para enfrentar os desafios da fragmentação, redundância e inconsistências nos sistemas estruturantes do governo federal. O projeto busca transformar dados públicos em ativos estratégicos, promovendo eficiência administrativa, transparência e melhor tomada de decisão. A partir da integração de dados, gestores públicos terão acesso a informações qualificadas para subsidiar decisões mais assertivas, reduzir custos operacionais e otimizar processos internos. 
 
@@ -172,6 +174,16 @@ O projeto segue o padrão de versionamento semântico (MAJOR.MINOR.PATCH):
 - Changelog é gerado automaticamente baseado nos commits
 - GitHub Pages é atualizado automaticamente para a nova versão
 
+
+## 📁 Repositórios Relacionados
+
+O projeto Gov Hub BR é composto por múltiplos repositórios especializados:
+
+- **[data-application-gov-hub](https://github.com/GovHub-br/data-application-gov-hub)** - Aplicação principal de processamento de dados e ETL
+- **[gov-hub-frontend](https://github.com/GovHub-br/gov-hub-frontend)** - Interface web e dashboards (se disponível)
+- **[gov-hub-api](https://github.com/GovHub-br/gov-hub-api)** - API e serviços (se disponível)
+
+> **💡 Dica**: Para configuração de ambiente de desenvolvimento, consulte o repositório `data-application-gov-hub` que contém o arquivo `.env.example` e configurações específicas da aplicação.
 
 ## Equipe
 

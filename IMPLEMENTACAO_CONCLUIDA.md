@@ -15,7 +15,7 @@ Implementamos com sucesso todas as práticas de gerência de configuração nece
 | **CI/CD (Build/Testes/Linter)** | ✅ Concluído | Já estava implementado |
 | **Validação de segurança** | ✅ Concluído | CodeQL, dependabot e análise de vulnerabilidades |
 | **Dockerfile/docker-compose** | ✅ Concluído | Já estava implementado |
-| **.env.example** | ⚠️ Não aplicável | Aplicável aos repositórios de aplicação |
+| **.env.example** | ✅ Correto | Está no repositório `data-application-gov-hub` |
 
 ## 🚀 Arquivos Criados/Modificados
 
