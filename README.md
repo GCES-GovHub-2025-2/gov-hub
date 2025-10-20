@@ -140,6 +140,38 @@ O **Makefile** facilita a execução de tarefas repetitivas e a configuração d
 - `make clean`: Remoção de arquivos gerados automaticamente.
 - `make build`: Criação de imagens Docker para o ambiente de desenvolvimento.
 
+## 📋 Versionamento e Releases
+
+### Versionamento Semântico (SemVer)
+O projeto segue o padrão de versionamento semântico (MAJOR.MINOR.PATCH):
+- **MAJOR**: Mudanças incompatíveis (ex: v1.0.0 → v2.0.0)
+- **MINOR**: Novas funcionalidades compatíveis (ex: v1.0.0 → v1.1.0)
+- **PATCH**: Correções de bugs (ex: v1.0.0 → v1.0.1)
+
+### Criando uma Nova Versão
+```bash
+# Para correção de bugs
+./scripts/version.sh patch "Correção de bugs na documentação"
+
+# Para novas funcionalidades
+./scripts/version.sh minor "Adição de nova seção de tutoriais"
+
+# Para mudanças incompatíveis
+./scripts/version.sh major "Refatoração completa da documentação"
+```
+
+### Estratégia de Branches
+- **`main`**: Branch de produção, contém código estável
+- **`develop`**: Branch de desenvolvimento, integração de features
+- **`feature/*`**: Branches para desenvolvimento de novas funcionalidades
+- **`release/*`**: Branches para preparação de releases
+- **`hotfix/*`**: Branches para correções críticas em produção
+
+### Releases Automáticas
+- Releases são criadas automaticamente quando tags são pushadas
+- Changelog é gerado automaticamente baseado nos commits
+- GitHub Pages é atualizado automaticamente para a nova versão
+
 
 ## Equipe
 
