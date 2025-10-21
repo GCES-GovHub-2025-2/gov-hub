@@ -1,0 +1,102 @@
+name: 🐛 Relatar Bug
+description: Reportar um problema ou comportamento inesperado
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por reportar um bug! Por favor, preencha as informações abaixo para nos ajudar a resolver o problema.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrição do Bug
+      description: Uma descrição clara e concisa do problema
+      placeholder: O que aconteceu?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passos para Reproduzir
+      description: Como podemos reproduzir o problema?
+      placeholder: |
+        1. Acesse '...'
+        2. Clique em '...'
+        3. Role até '...'
+        4. Observe o erro
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamento Esperado
+      description: O que deveria acontecer?
+      placeholder: Descreva o comportamento esperado
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Comportamento Atual
+      description: O que realmente acontece?
+      placeholder: Descreva o comportamento atual
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots ou Logs
+      description: Se aplicável, adicione screenshots ou logs para ajudar a explicar o problema
+      placeholder: Cole aqui screenshots ou logs
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severidade
+      description: Qual o impacto deste bug?
+      options:
+        - Crítico (impede uso do sistema)
+        - Alto (funcionalidade principal afetada)
+        - Médio (funcionalidade secundária afetada)
+        - Baixo (problema cosmético)
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Ambiente
+      description: Em qual ambiente o problema ocorre?
+      placeholder: |
+        - SO: [ex: Ubuntu 22.04, Windows 11]
+        - Navegador: [ex: Chrome 120, Firefox 115]
+        - Versão: [ex: v1.2.0]
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Contexto Adicional
+      description: Qualquer outra informação relevante sobre o problema
+      placeholder: Adicione qualquer contexto adicional aqui
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: Verifiquei que não há issues duplicadas
+          required: true
+        - label: Li o guia de contribuição
+          required: true
+        - label: Reproduzi o problema em ambiente limpo
+          required: false
