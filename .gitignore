@@ -9,6 +9,11 @@ mkdocs.local.yml
 *.swp
 *.bak
 
+# Documentos temporários de PRs (não devem ser commitados)
+PR_DESCRIPTION.md
+IMPLEMENTATION_*.md
+TODO_*.md
+
 # --- Python ---
 __pycache__/
 *.py[cod]

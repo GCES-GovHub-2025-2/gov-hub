@@ -1,0 +1,169 @@
+name: Create Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release (e.g., v1.0.0)'
+        required: true
+        type: string
+      prerelease:
+        description: 'Is this a pre-release?'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  create-release:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      changelog: ${{ steps.changelog.outputs.changelog }}
+    
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: Get version
+      id: version
+      run: |
+        if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          echo "version=${{ github.event.inputs.version }}" >> $GITHUB_OUTPUT
+        else
+          echo "version=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+        fi
+
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install gitpython
+
+    - name: Generate changelog
+      id: changelog
+      run: |
+        echo "📝 Generating changelog..."
+        python -c "
+        import git
+        import re
+        from datetime import datetime
+        
+        repo = git.Repo('.')
+        current_tag = '${{ steps.version.outputs.version }}'
+        
+        # Get all tags
+        tags = sorted(repo.tags, key=lambda t: t.commit.committed_datetime, reverse=True)
+        
+        # Find previous tag
+        previous_tag = None
+        for tag in tags:
+            if tag.name != current_tag:
+                previous_tag = tag.name
+                break
+        
+        # Get commits between tags
+        if previous_tag:
+            commits = list(repo.iter_commits(f'{previous_tag}..{current_tag}'))
+            commit_range = f'{previous_tag}..{current_tag}'
+        else:
+            commits = list(repo.iter_commits())
+            commit_range = f'initial..{current_tag}'
+        
+        # Categorize commits
+        features = []
+        fixes = []
+        docs = []
+        other = []
+        
+        for commit in commits:
+            message = commit.message.split('\n')[0]
+            if message.startswith('feat:'):
+                features.append(f'- {message}')
+            elif message.startswith('fix:'):
+                fixes.append(f'- {message}')
+            elif message.startswith('docs:'):
+                docs.append(f'- {message}')
+            else:
+                other.append(f'- {message}')
+        
+        # Generate changelog
+        changelog = f'# Gov Hub BR Documentation - {current_tag}\n\n'
+        changelog += f'**Release Date:** {datetime.now().strftime(\"%Y-%m-%d\")}\n\n'
+        
+        if features:
+            changelog += '## 🚀 New Features\n'
+            changelog += '\n'.join(features) + '\n\n'
+        
+        if fixes:
+            changelog += '## 🐛 Bug Fixes\n'
+            changelog += '\n'.join(fixes) + '\n\n'
+        
+        if docs:
+            changelog += '## 📚 Documentation\n'
+            changelog += '\n'.join(docs) + '\n\n'
+        
+        if other:
+            changelog += '## 🔧 Other Changes\n'
+            changelog += '\n'.join(other) + '\n\n'
+        
+        changelog += f'## 📊 Statistics\n'
+        changelog += f'- **Total commits:** {len(commits)}\n'
+        changelog += f'- **New features:** {len(features)}\n'
+        changelog += f'- **Bug fixes:** {len(fixes)}\n'
+        changelog += f'- **Documentation updates:** {len(docs)}\n'
+        
+        # Save changelog to file
+        with open('CHANGELOG.md', 'w', encoding='utf-8') as f:
+            f.write(changelog)
+        
+        # Output for GitHub Actions
+        import json
+        changelog_json = json.dumps(changelog)
+        print(f'changelog={changelog_json}')
+        " >> $GITHUB_OUTPUT
+
+    - name: Create Release
+      uses: actions/create-release@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: ${{ steps.version.outputs.version }}
+        release_name: Gov Hub BR Documentation ${{ steps.version.outputs.version }}
+        body: ${{ steps.changelog.outputs.changelog }}
+        draft: false
+        prerelease: ${{ github.event.inputs.prerelease || 'false' }}
+
+    - name: Upload changelog artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: changelog-${{ steps.version.outputs.version }}
+        path: CHANGELOG.md
+        retention-days: 30
+
+    - name: Update CHANGELOG.md in repository
+      run: |
+        git config --local user.email "action@github.com"
+        git config --local user.name "GitHub Action"
+        git add CHANGELOG.md
+        git commit -m "docs: update changelog for ${{ steps.version.outputs.version }}" || exit 0
+        git push origin HEAD:develop || exit 0
+
+    - name: Notify release creation
+      run: |
+        echo "🎉 Release ${{ steps.version.outputs.version }} created successfully!"
+        echo "📝 Changelog generated with ${{ github.event.inputs.version || github.ref_name }} changes"
+        echo "🔗 View release: https://github.com/${{ github.repository }}/releases/tag/${{ steps.version.outputs.version }}"

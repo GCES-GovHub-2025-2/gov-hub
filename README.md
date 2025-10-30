@@ -1,4 +1,6 @@
-# Gov Hub BR - Transformando Dados em Valor para Gestão Pública
+# Gov Hub BR - Documentação
+
+> **📚 Este repositório contém a documentação pública do projeto Gov Hub BR**
 
 O Gov Hub BR é uma iniciativa para enfrentar os desafios da fragmentação, redundância e inconsistências nos sistemas estruturantes do governo federal. O projeto busca transformar dados públicos em ativos estratégicos, promovendo eficiência administrativa, transparência e melhor tomada de decisão. A partir da integração de dados, gestores públicos terão acesso a informações qualificadas para subsidiar decisões mais assertivas, reduzir custos operacionais e otimizar processos internos. 
 
@@ -140,6 +142,48 @@ O **Makefile** facilita a execução de tarefas repetitivas e a configuração d
 - `make clean`: Remoção de arquivos gerados automaticamente.
 - `make build`: Criação de imagens Docker para o ambiente de desenvolvimento.
 
+## 📋 Versionamento e Releases
+
+### Versionamento Semântico (SemVer)
+O projeto segue o padrão de versionamento semântico (MAJOR.MINOR.PATCH):
+- **MAJOR**: Mudanças incompatíveis (ex: v1.0.0 → v2.0.0)
+- **MINOR**: Novas funcionalidades compatíveis (ex: v1.0.0 → v1.1.0)
+- **PATCH**: Correções de bugs (ex: v1.0.0 → v1.0.1)
+
+### Criando uma Nova Versão
+```bash
+# Para correção de bugs
+./scripts/version.sh patch "Correção de bugs na documentação"
+
+# Para novas funcionalidades
+./scripts/version.sh minor "Adição de nova seção de tutoriais"
+
+# Para mudanças incompatíveis
+./scripts/version.sh major "Refatoração completa da documentação"
+```
+
+### Estratégia de Branches
+- **`main`**: Branch de produção, contém código estável
+- **`develop`**: Branch de desenvolvimento, integração de features
+- **`feature/*`**: Branches para desenvolvimento de novas funcionalidades
+- **`release/*`**: Branches para preparação de releases
+- **`hotfix/*`**: Branches para correções críticas em produção
+
+### Releases Automáticas
+- Releases são criadas automaticamente quando tags são pushadas
+- Changelog é gerado automaticamente baseado nos commits
+- GitHub Pages é atualizado automaticamente para a nova versão
+
+
+## 📁 Repositórios Relacionados
+
+O projeto Gov Hub BR é composto por múltiplos repositórios especializados:
+
+- **[data-application-gov-hub](https://github.com/GovHub-br/data-application-gov-hub)** - Aplicação principal de processamento de dados e ETL
+- **[gov-hub-frontend](https://github.com/GovHub-br/gov-hub-frontend)** - Interface web e dashboards (se disponível)
+- **[gov-hub-api](https://github.com/GovHub-br/gov-hub-api)** - API e serviços (se disponível)
+
+> **💡 Dica**: Para configuração de ambiente de desenvolvimento, consulte o repositório `data-application-gov-hub` que contém o arquivo `.env.example` e configurações específicas da aplicação.
 
 ## Equipe
 

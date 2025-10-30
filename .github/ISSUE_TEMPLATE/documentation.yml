@@ -1,0 +1,84 @@
+name: 📚 Melhoria de Documentação
+description: Sugerir melhorias ou correções na documentação
+title: "[Docs]: "
+labels: ["documentation", "needs-triage"]
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ajudar a melhorar nossa documentação!
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: Tipo de Melhoria
+      description: Que tipo de melhoria na documentação você sugere?
+      options:
+        - Correção de erro ou typo
+        - Conteúdo faltando
+        - Exemplo faltando
+        - Clarificação necessária
+        - Informação desatualizada
+        - Nova seção ou guia
+        - Melhoria de estrutura
+        - Tradução
+    validations:
+      required: true
+
+  - type: textarea
+    id: location
+    attributes:
+      label: Localização
+      description: Onde está a documentação que precisa ser melhorada?
+      placeholder: |
+        - Arquivo: [ex: docs/contributing/versionamento.md]
+        - Seção: [ex: "Como criar uma versão"]
+        - URL: [se aplicável]
+    validations:
+      required: true
+
+  - type: textarea
+    id: current
+    attributes:
+      label: Conteúdo Atual
+      description: O que está escrito atualmente? (se aplicável)
+      placeholder: Cole o texto atual aqui
+
+  - type: textarea
+    id: suggested
+    attributes:
+      label: Sugestão de Melhoria
+      description: Como você sugere melhorar a documentação?
+      placeholder: Descreva ou cole o texto sugerido
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: Justificativa
+      description: Por que esta melhoria é necessária?
+      placeholder: Esta melhoria é importante porque...
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Contexto Adicional
+      description: Qualquer outra informação relevante
+      placeholder: Adicione screenshots, links de referência, etc.
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: Verifiquei que esta issue não duplica outra
+          required: true
+        - label: Li o guia de contribuição
+          required: true
+        - label: Estou disposto a criar um PR com a melhoria
+          required: false

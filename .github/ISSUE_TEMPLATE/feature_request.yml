@@ -1,0 +1,99 @@
+name: ✨ Solicitar Nova Funcionalidade
+description: Sugerir uma nova funcionalidade ou melhoria
+title: "[Feature]: "
+labels: ["enhancement", "needs-triage"]
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por sugerir uma melhoria! Suas ideias ajudam a tornar o Gov Hub BR melhor.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema ou Necessidade
+      description: Qual problema esta funcionalidade resolveria?
+      placeholder: Estou sempre frustrado quando...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solução Proposta
+      description: Descreva a solução que você gostaria de ver
+      placeholder: Eu gostaria que...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas Consideradas
+      description: Descreva alternativas que você considerou
+      placeholder: Também pensei em...
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Categoria
+      description: Que tipo de funcionalidade é esta?
+      options:
+        - Nova funcionalidade
+        - Melhoria de funcionalidade existente
+        - Melhoria de documentação
+        - Melhoria de performance
+        - Melhoria de UX/UI
+        - Outra
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Prioridade Sugerida
+      description: Qual a prioridade desta funcionalidade?
+      options:
+        - Crítica
+        - Alta
+        - Média
+        - Baixa
+    validations:
+      required: true
+
+  - type: textarea
+    id: mockups
+    attributes:
+      label: Mockups ou Exemplos
+      description: Se aplicável, adicione mockups, wireframes ou exemplos de implementação
+      placeholder: Cole imagens ou links aqui
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impacto Esperado
+      description: Como esta funcionalidade beneficiaria o projeto?
+      placeholder: |
+        - Usuários afetados: [ex: todos, administradores, etc.]
+        - Benefícios: [ex: mais eficiência, melhor UX]
+
+  - type: textarea
+    id: technical
+    attributes:
+      label: Considerações Técnicas
+      description: Alguma consideração técnica sobre a implementação?
+      placeholder: Esta funcionalidade pode requerer...
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: Verifiquei que não há issues similares
+          required: true
+        - label: Esta funcionalidade está alinhada com os objetivos do projeto
+          required: true
+        - label: Estou disposto a contribuir com a implementação
+          required: false

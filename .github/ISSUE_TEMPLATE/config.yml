@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Discussões
+    url: https://github.com/GovHub-br/gov-hub/discussions
+    about: Para perguntas gerais, ideias e discussões sobre o projeto
+  - name: 📚 Documentação
+    url: https://govhub-br.github.io/gov-hub/
+    about: Consulte nossa documentação completa
+  - name: 📧 Contato Direto
+    url: mailto:lablivreunb@gmail.com
+    about: Entre em contato direto com a equipe
